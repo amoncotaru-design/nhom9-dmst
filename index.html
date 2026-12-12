@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nhóm 9 • Đổi Mới Sáng Tạo — Quản Lý Thời Gian</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --navy: #0F1B2D;
+      --navy-light: #1A2C47;
+      --gold: #C5A059;
+      --gold-light: #DFC286;
+      --cream: #FAF9F6;
+      --card: #FFFFFF;
+      --border: #E6E1D6;
+      --text-muted: #5C6672;
+      --danger: #B84A4A;
+      --success: #2E7D5B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: var(--cream);
+      color: var(--navy);
+      min-height: 100vh;
+      line-height: 1.5;
+      background-image: radial-gradient(circle at 15% 15%, rgba(197, 160, 89, 0.06) 0%, transparent 45%),
+                        radial-gradient(circle at 85% 85%, rgba(15, 27, 45, 0.04) 0%, transparent 45%);
+    }
+
+    /* Header */
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 12px rgba(15, 27, 45, 0.03);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .live-clock {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--cream);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+
+    .btn-qr {
+      background: var(--navy);
+      color: #fff;
+      border: 1px solid var(--navy);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-qr:hover {
+      background: var(--navy-light);
+      border-color: var(--gold);
+      box-shadow: 0 4px 12px rgba(15, 27, 45, 0.15);
+    }
+
+    /* Main Grid */
+    main {
+      max-width: 1120px;
+      margin: 28px auto;
+      padding: 0 20px 48px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 860px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 6px 24px rgba(15, 27, 45, 0.03);
+      position: relative;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-gold {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--gold);
+      background: rgba(197, 160, 89, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+    }
+
+    /* Pomodoro Section */
+    .mode-tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--cream);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .mode-btn {
+      flex: 1;
+      min-width: 90px;
+      border: none;
+      background: transparent;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(15, 27, 45, 0.15);
+    }
+
+    .timer-wrapper {
+      position: relative;
+      width: 250px;
+      height: 250px;
+      margin: 0 auto 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timer-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .timer-ring-bg {
+      fill: none;
+      stroke: #EFECE6;
+      stroke-width: 7;
+    }
+
+    .timer-ring-progress {
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 7;
+      stroke-linecap: round;
+      stroke-dasharray: 691;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.5s linear, stroke 0.3s ease;
+    }
+
+    .timer-display {
+      text-align: center;
+      z-index: 2;
+    }
+
+    .timer-time {
+      font-size: 3.35rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .timer-status {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    .custom-minutes-row {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      font-size: 0.85rem;
+    }
+
+    .custom-minutes-row.visible {
+      display: flex;
+    }
+
+    .custom-minutes-row input {
+      width: 72px;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 600;
+      font-family: inherit;
+    }
+
+    .timer-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      min-width: 136px;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--cream);
+      color: var(--navy);
+      border: 1px solid var(--border);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      background: #fff;
+    }
+
+    .pomodoro-stats {
+      display: flex;
+      justify-content: space-around;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 0.82rem;
+    }
+
+    .stat-item span {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    /* Ambient Sound Section */
+    .sound-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .sound-card {
+      border: 1px solid var(--border);
+      background: var(--cream);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+      font-family: inherit;
+    }
+
+    .sound-card:hover {
+      border-color: var(--gold);
+    }
+
+    .sound-card.playing {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+
+    .sound-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(197, 160, 89, 0.16);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .sound-card.playing .sound-icon {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--gold-light);
+    }
+
+    .sound-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: block;
+    }
+
+    .sound-desc {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .sound-card.playing .sound-desc {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .volume-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .volume-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    /* Right Column Stack */
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Tasks & Alarm Section */
+    .task-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+      background: var(--cream);
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .task-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .input-field {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: #fff;
+      color: var(--navy);
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .task-meta-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .time-input-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .time-input-group input[type="time"] {
+      border: none;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: transparent;
+    }
+
+    .btn-add {
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-left: auto;
+      transition: opacity 0.2s;
+    }
+
+    .btn-add:hover {
+      opacity: 0.92;
+    }
+
+    .task-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      transition: all 0.2s;
+    }
+
+    .task-item.done {
+      opacity: 0.6;
+      background: var(--cream);
+    }
+
+    .task-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .task-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--navy);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .task-text {
+      font-size: 0.9rem;
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    .task-item.done .task-text {
+      text-decoration: line-through;
+    }
+
+    .task-alarm-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(197, 160, 89, 0.15);
+      color: #8C6D2E;
+      white-space: nowrap;
+    }
+
+    .task-alarm-badge.rung {
+      background: #EFECE6;
+      color: var(--text-muted);
+    }
+
+    .btn-del {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px 6px;
+      font-size: 1rem;
+      border-radius: 6px;
+    }
+
+    .btn-del:hover {
+      color: var(--danger);
+      background: rgba(184, 74, 74, 0.08);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* Modal Styles */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 27, 45, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      max-width: 440px;
+      width: 100%;
+      padding: 26px;
+      box-shadow: 0 20px 48px rgba(15, 27, 45, 0.25);
+      text-align: center;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+
+    .qr-preview-frame {
+      margin: 16px auto;
+      padding: 18px;
+      background: var(--cream);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #qrcode-container {
+      background: #fff;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .alert-banner {
+      font-size: 0.78rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      text-align: left;
+      line-height: 1.45;
+    }
+
+    .alert-warn {
+      background: #FFF8E7;
+      border: 1px solid #E8C97A;
+      color: #6B5014;
+    }
+
+    .alert-ok {
+      background: #EDF7F2;
+      border: 1px solid #A3D9BE;
+      color: #1D5B3F;
+    }
+
+    .alarm-ringing-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: rgba(197, 160, 89, 0.18);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      animation: pulseRing 1.2s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.5); }
+      70% { transform: scale(1.05); box-shadow: 0 0 0 14px rgba(197, 160, 89, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(197, 160, 89, 0); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <!-- Minimalist Group 9 Moon & Star Emblem -->
+        <svg class="brand-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="47" stroke="#C5A059" stroke-width="2"/>
+          <circle cx="50" cy="50" r="43" stroke="#0F1B2D" stroke-width="2.5"/>
+          <path d="M56 22C39 22 26 35 26 51C26 67 39 80 55 80C66 80 75 74 79 65C73 70 65 73 57 73C43 73 33 62 33 49C33 36 43 26 56 26C58 26 60 26.3 62 26.8C60 23.8 58 22 56 22Z" fill="#0F1B2D"/>
+          <path d="M47 34C38 34 32 40 32 49C32 58 38 64 47 64C53 64 58 60 59 55C56 58 52 59 48 59C41 59 37 54 37 49C37 43 41 38 48 38C54 38 58 43 58 51C58 63 50 72 39 76" stroke="#C5A059" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="49" cy="46" r="8.5" stroke="#0F1B2D" stroke-width="2.8"/>
+          <path d="M57.5 46C57.5 58 51 67 41 72" stroke="#0F1B2D" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M72 24L74 30L80 32L74 34L72 40L70 34L64 32L70 30L72 24Z" fill="#C5A059"/>
+        </svg>
+        <div>
+          <div class="brand-title">NHÓM 9 • QUẢN LÝ THỜI GIAN</div>
+          <div class="brand-sub">Đổi Mới • Sáng Tạo</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="live-clock" id="liveClock">--:--:--</div>
+        <button class="btn-qr" onclick="openQrModal()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 19h2v2h-2zM19 14h2v2h-2z"/>
+          </svg>
+          Mã QR &amp; Link
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Left Column: Pomodoro & Ambient Sound -->
+    <div style="display:flex; flex-direction:column; gap:24px;">
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">⏳ Đồng Hồ Tập Trung Pomodoro</div>
+          <span class="badge-gold" id="sessionLabel">PHIÊN TẬP TRUNG</span>
+        </div>
+
+        <div class="mode-tabs">
+          <button class="mode-btn active" data-mode="focus" data-mins="25" onclick="setMode(this)">Tập trung (25p)</button>
+          <button class="mode-btn" data-mode="short" data-mins="5" onclick="setMode(this)">Nghỉ ngắn (5p)</button>
+          <button class="mode-btn" data-mode="long" data-mins="15" onclick="setMode(this)">Nghỉ dài (15p)</button>
+          <button class="mode-btn" data-mode="custom" data-mins="30" onclick="setMode(this)">Tùy chỉnh</button>
+        </div>
+
+        <div class="custom-minutes-row" id="customRow">
+          <label for="customMinsInput">Số phút:</label>
+          <input type="number" id="customMinsInput" min="1" max="180" value="30" onchange="applyCustomMinutes()" />
+          <button class="btn-secondary" style="padding:6px 12px; font-size:0.8rem;" onclick="applyCustomMinutes()">Áp dụng</button>
+        </div>
+
+        <div class="timer-wrapper">
+          <svg class="timer-svg" viewBox="0 0 240 240">
+            <circle class="timer-ring-bg" cx="120" cy="120" r="110"></circle>
+            <circle class="timer-ring-progress" id="progressRing" cx="120" cy="120" r="110"></circle>
+          </svg>
+          <div class="timer-display">
+            <div class="timer-time" id="timerDisplay">25:00</div>
+            <div class="timer-status" id="timerStatus">Sẵn sàng bắt đầu</div>
+          </div>
+        </div>
+
+        <div class="timer-controls">
+          <button class="btn-primary" id="startPauseBtn" onclick="toggleTimer()">Bắt đầu</button>
+          <button class="btn-secondary" onclick="resetTimer()">Đặt lại</button>
+        </div>
+
+        <div class="pomodoro-stats">
+          <div class="stat-item">
+            Phiên hoàn thành
+            <span id="completedCount">0</span>
+          </div>
+          <div class="stat-item">
+            Tổng phút tập trung
+            <span id="focusedMinutes">0 phút</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Relaxing Audio Section -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">🎧 Âm Thanh Thư Giãn Tập Trung</div>
+          <span class="badge-gold">WEB AUDIO</span>
+        </div>
+
+        <div class="sound-grid">
+          <button class="sound-card" id="sound-rain" onclick="toggleSound('rain')">
+            <div class="sound-icon">🌧️</div>
+            <div>
+              <span class="sound-name">Mưa rơi nhẹ</span>
+              <span class="sound-desc">Tiếng mưa dịu êm</span>
+            </div>
+          </button>
+
+          <button class="sound-card" id="sound-waves" onclick="toggleSound('waves')">
+            <div class="sound-icon">🌊</div>
+            <div>
+              <span class="sound-name">Sóng biển</span>
+              <span class="sound-desc">Nhịp sóng thư thái</span>
+            </div>
+          </button>
+
+          <button class="sound-card" id="sound-zen" onclick="toggleSound('zen')">
+            <div class="sound-icon">✨</div>
+            <div>
+              <span class="sound-name">Hợp âm Zen</span>
+              <span class="sound-desc">Giai điệu thiền tĩnh</span>
+            </div>
+          </button>
+
+          <button class="sound-card" id="sound-brown" onclick="toggleSound('brown')">
+            <div class="sound-icon">☕</div>
+            <div>
+              <span class="sound-name">Tiếng ồn nâu</span>
+              <span class="sound-desc">Chặn tạp âm hiệu quả</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="volume-row">
+          <span>Âm lượng</span>
+          <input type="range" id="volumeSlider" min="0" max="1" step="0.02" value="0.45" oninput="updateVolume(this.value)" />
+          <span id="volumeLabel">45%</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- Right Column: Tasks & Alarm Reminders -->
+    <div class="right-col">
+      <section class="card" style="flex:1;">
+        <div class="card-header">
+          <div class="card-title">⏰ Công Việc &amp; Báo Thức Nhắc Việc</div>
+          <button class="btn-secondary" style="padding:5px 10px; font-size:0.75rem;" onclick="testAlarmSound()">Thử chuông</button>
+        </div>
+
+        <form class="task-form" onsubmit="addTask(event)">
+          <div class="task-input-row">
+            <input type="text" id="taskInput" class="input-field" placeholder="Nhập việc cần làm (VD: Hoàn thiện slide ĐMST)..." required />
+          </div>
+          <div class="task-meta-row">
+            <div class="time-input-group">
+              <span>Giờ nhắc:</span>
+              <input type="time" id="alarmTimeInput" />
+            </div>
+            <button type="submit" class="btn-add">+ Thêm việc</button>
+          </div>
+        </form>
+
+        <ul class="task-list" id="taskList"></ul>
+      </section>
+    </div>
+  </main>
+
+  <!-- QR Code Modal -->
+  <div class="modal-backdrop" id="qrModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeQrModal()">✕</button>
+      <h3 style="font-size:1.15rem; margin-bottom:4px;">Mã QR Sổ Tay Nhóm 9</h3>
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">Tự động nhận diện địa chỉ web để in lên bìa sổ tay</p>
+
+      <div id="urlStatusBanner" class="alert-banner alert-ok"></div>
+
+      <div style="display:flex; gap:8px; margin-bottom:10px;">
+        <input type="url" id="qrUrlInput" class="input-field" style="font-size:0.8rem;" placeholder="https://..." oninput="regenerateQR(this.value)" />
+        <button class="btn-secondary" style="padding:8px 12px; font-size:0.8rem;" onclick="copyShareLink()">Copy</button>
+      </div>
+
+      <div class="qr-preview-frame">
+        <div id="qrcode-container"></div>
+        <div style="font-size:0.72rem; font-weight:700; letter-spacing:0.12em; color:var(--navy);">NHÓM 9 • ĐỔI MỚI SÁNG TẠO</div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <button class="btn-primary" style="width:100%;" onclick="downloadStyledQR()">⬇ Tải Ảnh Mã QR In Sổ Tay (PNG)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alarm Ringing Modal -->
+  <div class="modal-backdrop" id="alarmModal">
+    <div class="modal-box">
+      <div class="alarm-ringing-icon">🔔</div>
+      <div class="badge-gold" style="display:inline-block; margin-bottom:8px;">BÁO THỨC NHẮC VIỆC</div>
+      <h3 id="alarmModalTitle" style="font-size:1.25rem; margin-bottom:6px;">Đến giờ thực hiện công việc!</h3>
+      <p id="alarmModalTime" style="font-size:0.9rem; color:var(--text-muted); margin-bottom:20px;"></p>
+      <div style="display:flex; gap:10px; justify-content:center;">
+        <button class="btn-secondary" onclick="snoozeAlarm()">Báo lại sau 5 phút</button>
+        <button class="btn-primary" onclick="dismissAlarm()">Đã rõ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ================= LIVE CLOCK & ALARM CHECKER ================= */
+    let tasks = JSON.parse(localStorage.getItem('nhom9_tasks') || '[]');
+    let activeAlarmTask = null;
+    let alarmInterval = null;
+
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('liveClock').textContent = `${hh}:${mm}:${ss}`;
+
+      if (ss === '00') {
+        const currentHM = `${hh}:${mm}`;
+        tasks.forEach(t => {
+          if (!t.done && t.alarm === currentHM && !t.rungToday) {
+            t.rungToday = true;
+            saveTasks();
+            renderTasks();
+            triggerAlarm(t);
+          }
+        });
+      }
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    /* ================= POMODORO TIMER ================= */
+    const CIRCUMFERENCE = 2 * Math.PI * 110; // ~691.15
+    const progressRing = document.getElementById('progressRing');
+    progressRing.style.strokeDasharray = CIRCUMFERENCE;
+
+    let currentMode = 'focus';
+    let totalSeconds = 25 * 60;
+    let remainingSeconds = totalSeconds;
+    let timerInterval = null;
+    let isRunning = false;
+
+    let stats = JSON.parse(localStorage.getItem('nhom9_stats') || '{"count":0,"mins":0}');
+    document.getElementById('completedCount').textContent = stats.count;
+    document.getElementById('focusedMinutes').textContent = `${stats.mins} phút`;
+
+    function updateTimerUI() {
+      const mins = Math.floor(remainingSeconds / 60);
+      const secs = remainingSeconds % 60;
+      document.getElementById('timerDisplay').textContent =
+        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+      const fraction = totalSeconds > 0 ? (remainingSeconds / totalSeconds) : 0;
+      progressRing.style.strokeDashoffset = CIRCUMFERENCE * (1 - fraction);
+    }
+
+    function setMode(btn) {
+      pauseTimer();
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentMode = btn.dataset.mode;
+
+      const customRow = document.getElementById('customRow');
+      const label = document.getElementById('sessionLabel');
+
+      if (currentMode === 'custom') {
+        customRow.classList.add('visible');
+        label.textContent = 'TÙY CHỈNH';
+        applyCustomMinutes();
+        return;
+      } else {
+        customRow.classList.remove('visible');
+      }
+
+      const mins = parseInt(btn.dataset.mins, 10);
+      totalSeconds = mins * 60;
+      remainingSeconds = totalSeconds;
+      label.textContent = currentMode === 'focus' ? 'PHIÊN TẬP TRUNG' : 'THỜI GIAN NGHỈ';
+      document.getElementById('timerStatus').textContent = 'Sẵn sàng bắt đầu';
+      updateTimerUI();
+    }
+
+    function applyCustomMinutes() {
+      pauseTimer();
+      let mins = parseInt(document.getElementById('customMinsInput').value, 10);
+      if (isNaN(mins) || mins < 1) mins = 1;
+      if (mins > 180) mins = 180;
+      document.getElementById('customMinsInput').value = mins;
+      totalSeconds = mins * 60;
+      remainingSeconds = totalSeconds;
+      document.getElementById('timerStatus').textContent = 'Sẵn sàng bắt đầu';
+      updateTimerUI();
+    }
+
+    function toggleTimer() {
+      if (isRunning) {
+        pauseTimer();
+      } else {
+        startTimer();
+      }
+    }
+
+    function startTimer() {
+      if (remainingSeconds <= 0) remainingSeconds = totalSeconds;
+      isRunning = true;
+      document.getElementById('startPauseBtn').textContent = 'Tạm dừng';
+      document.getElementById('timerStatus').textContent =
+        currentMode === 'focus' ? 'Đang tập trung cao độ...' : 'Đang thư giãn...';
+
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        updateTimerUI();
+
+        if (remainingSeconds <= 0) {
+          pauseTimer();
+          playChime();
+          document.getElementById('timerStatus').textContent = 'Đã hoàn thành phiên!';
+
+          if (currentMode === 'focus' || currentMode === 'custom') {
+            const addedMins = Math.round(totalSeconds / 60);
+            stats.count += 1;
+            stats.mins += addedMins;
+            localStorage.setItem('nhom9_stats', JSON.stringify(stats));
+            document.getElementById('completedCount').textContent = stats.count;
+            document.getElementById('focusedMinutes').textContent = `${stats.mins} phút`;
+          }
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      isRunning = false;
+      clearInterval(timerInterval);
+      document.getElementById('startPauseBtn').textContent = 'Bắt đầu';
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      remainingSeconds = totalSeconds;
+      document.getElementById('timerStatus').textContent = 'Sẵn sàng bắt đầu';
+      updateTimerUI();
+    }
+
+    updateTimerUI();
+
+    /* ================= WEB AUDIO RELAXING SOUNDS & CHIMES ================= */
+    let audioCtx = null;
+    let activeSoundType = null;
+    let soundNodes = [];
+    let masterGain = null;
+    let currentVolume = 0.45;
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = currentVolume;
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function updateVolume(val) {
+      currentVolume = parseFloat(val);
+      document.getElementById('volumeLabel').textContent = `${Math.round(currentVolume * 100)}%`;
+      if (masterGain) {
+        masterGain.gain.setTargetAtTime(currentVolume, audioCtx.currentTime, 0.05);
+      }
+    }
+
+    function stopAllSounds() {
+      soundNodes.forEach(node => {
+        try { if (node.stop) node.stop(); } catch (e) {}
+        try { if (node.disconnect) node.disconnect(); } catch (e) {}
+        try { if (node.interval) clearInterval(node.interval); } catch (e) {}
+      });
+      soundNodes = [];
+      document.querySelectorAll('.sound-card').forEach(c => c.classList.remove('playing'));
+    }
+
+    function toggleSound(type) {
+      ensureAudioCtx();
+      if (activeSoundType === type) {
+        stopAllSounds();
+        activeSoundType = null;
+        return;
+      }
+
+      stopAllSounds();
+      activeSoundType = type;
+      document.getElementById(`sound-${type}`).classList.add('playing');
+
+      if (type === 'rain' || type === 'brown' || type === 'waves') {
+        const bufferSize = audioCtx.sampleRate * 3;
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        let lastOut = 0.0;
+
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          if (type === 'rain') {
+            data[i] = white * 0.25;
+          } else {
+            data[i] = (lastOut + (0.02 * white)) / 1.02;
+            lastOut = data[i];
+            data[i] *= 2.8;
+          }
+        }
+
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+        noise.loop = true;
+
+        const filter = audioCtx.createBiquadFilter();
+        if (type === 'rain') {
+          filter.type = 'bandpass';
+          filter.frequency.value = 950;
+          filter.Q.value = 0.6;
+        } else if (type === 'waves') {
+          filter.type = 'lowpass';
+          filter.frequency.value = 380;
+          const waveGain = audioCtx.createGain();
+          waveGain.gain.value = 0.5;
+
+          const lfo = audioCtx.createOscillator();
+          lfo.frequency.value = 0.12;
+          const lfoGain = audioCtx.createGain();
+          lfoGain.gain.value = 0.35;
+          lfo.connect(lfoGain);
+          lfoGain.connect(waveGain.gain);
+          lfo.start();
+
+          noise.connect(filter);
+          filter.connect(waveGain);
+          waveGain.connect(masterGain);
+          noise.start();
+          soundNodes.push(noise, filter, waveGain, lfo, lfoGain);
+          return;
+        } else {
+          filter.type = 'lowpass';
+          filter.frequency.value = 260;
+        }
+
+        noise.connect(filter);
+        filter.connect(masterGain);
+        noise.start();
+        soundNodes.push(noise, filter);
+      } else if (type === 'zen') {
+        const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25];
+        const playPad = () => {
+          const freq = notes[Math.floor(Math.random() * notes.length)];
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+
+          const now = audioCtx.currentTime;
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + 1.5);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 5.5);
+
+          osc.connect(gain);
+          gain.connect(masterGain);
+          osc.start(now);
+          osc.stop(now + 5.6);
+        };
+        playPad();
+        const iv = setInterval(playPad, 3400);
+        soundNodes.push({ interval: iv });
+      }
+    }
+
+    function playChime() {
+      ensureAudioCtx();
+      const freqs = [523.25, 659.25, 783.99, 1046.5];
+      freqs.forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = f;
+        const t = audioCtx.currentTime + idx * 0.16;
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.exponentialRampToValueAtTime(0.28, t + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.2);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + 1.25);
+      });
+    }
+
+    /* ================= TASKS & ALARM REMINDERS ================= */
+    function saveTasks() {
+      localStorage.setItem('nhom9_tasks', JSON.stringify(tasks));
+    }
+
+    function renderTasks() {
+      const list = document.getElementById('taskList');
+      if (tasks.length === 0) {
+        list.innerHTML = `<div class="empty-state">Chưa có công việc nào.<br/>Thêm công việc và hẹn giờ nhắc phía trên để bắt đầu!</div>`;
+        return;
+      }
+
+      list.innerHTML = tasks.map(t => `
+        <li class="task-item ${t.done ? 'done' : ''}">
+          <div class="task-left">
+            <input type="checkbox" class="task-check" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id})" />
+            <span class="task-text">${escapeHTML(t.text)}</span>
+          </div>
+          ${t.alarm ? `<span class="task-alarm-badge ${t.rungToday ? 'rung' : ''}">⏰ ${t.alarm}</span>` : ''}
+          <button class="btn-del" title="Xóa" onclick="deleteTask(${t.id})">✕</button>
+        </li>
+      `).join('');
+    }
+
+    function addTask(e) {
+      e.preventDefault();
+      const input = document.getElementById('taskInput');
+      const timeInput = document.getElementById('alarmTimeInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      tasks.unshift({
+        id: Date.now(),
+        text,
+        alarm: timeInput.value || '',
+        done: false,
+        rungToday: false
+      });
+
+      input.value = '';
+      timeInput.value = '';
+      saveTasks();
+      renderTasks();
+    }
+
+    function toggleTask(id) {
+      const task = tasks.find(t => t.id === id);
+      if (task) {
+        task.done = !task.done;
+        saveTasks();
+        renderTasks();
+      }
+    }
+
+    function deleteTask(id) {
+      tasks = tasks.filter(t => t.id !== id);
+      saveTasks();
+      renderTasks();
+    }
+
+    function triggerAlarm(task) {
+      activeAlarmTask = task;
+      document.getElementById('alarmModalTitle').textContent = task.text;
+      document.getElementById('alarmModalTime').textContent = `Nhắc nhở lúc ${task.alarm}`;
+      document.getElementById('alarmModal').classList.add('open');
+
+      playChime();
+      clearInterval(alarmInterval);
+      alarmInterval = setInterval(playChime, 2600);
+    }
+
+    function testAlarmSound() {
+      triggerAlarm({ text: 'Kiểm tra chuông báo thức Nhóm 9', alarm: document.getElementById('liveClock').textContent.slice(0, 5) });
+    }
+
+    function dismissAlarm() {
+      clearInterval(alarmInterval);
+      document.getElementById('alarmModal').classList.remove('open');
+      activeAlarmTask = null;
+    }
+
+    function snoozeAlarm() {
+      if (activeAlarmTask) {
+        const now = new Date(Date.now() + 5 * 60000);
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        activeAlarmTask.alarm = `${hh}:${mm}`;
+        activeAlarmTask.rungToday = false;
+        saveTasks();
+        renderTasks();
+      }
+      dismissAlarm();
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    renderTasks();
+
+    /* ================= AUTO-DETECT URL & QR CODE GENERATOR ================= */
+    let qrInstance = null;
+
+    function openQrModal() {
+      const currentHref = window.location.href;
+      const isPublicHttp = currentHref.startsWith('http://') || currentHref.startsWith('https://');
+      const urlInput = document.getElementById('qrUrlInput');
+      const banner = document.getElementById('urlStatusBanner');
+
+      if (isPublicHttp && !currentHref.includes('localhost') && !currentHref.includes('127.0.0.1')) {
+        urlInput.value = currentHref;
+        banner.className = 'alert-banner alert-ok';
+        banner.innerHTML = '✅ <b>Đã tự động nhận diện link công khai!</b> Bạn chỉ cần bấm tải ảnh Mã QR bên dưới để in lên sổ tay.';
+      } else {
+        urlInput.value = isPublicHttp ? currentHref : 'https://nhom9-dmst.tiiny.site';
+        banner.className = 'alert-banner alert-warn';
+        banner.innerHTML = '⚠️ <b>Đang mở tệp nội bộ trên máy:</b> Hãy tải tệp <code>index.html</code> này lên <b>tiiny.host</b> hoặc <b>app.netlify.com/drop</b>, sau đó mở link web vừa tạo thì mã QR sẽ tự động cập nhật chuẩn 100%.';
+      }
+
+      regenerateQR(urlInput.value);
+      document.getElementById('qrModal').classList.add('open');
+    }
+
+    function closeQrModal() {
+      document.getElementById('qrModal').classList.remove('open');
+    }
+
+    function regenerateQR(url) {
+      const container = document.getElementById('qrcode-container');
+      container.innerHTML = '';
+      const target = (url || '').trim() || 'https://nhom9-dmst.tiiny.site';
+      qrInstance = new QRCode(container, {
+        text: target,
+        width: 190,
+        height: 190,
+        colorDark: '#0F1B2D',
+        colorLight: '#FFFFFF',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+
+    function copyShareLink() {
+      const val = document.getElementById('qrUrlInput').value;
+      navigator.clipboard.writeText(val);
+      alert('Đã sao chép đường link: ' + val);
+    }
+
+    function downloadStyledQR() {
+      const qrCanvas = document.querySelector('#qrcode-container canvas');
+      if (!qrCanvas) return;
+
+      const exportCanvas = document.createElement('canvas');
+      exportCanvas.width = 520;
+      exportCanvas.height = 620;
+      const ctx = exportCanvas.getContext('2d');
+
+      // Background cream
+      ctx.fillStyle = '#FAF9F6';
+      ctx.fillRect(0, 0, 520, 620);
+
+      // Outer gold & inner navy borders
+      ctx.strokeStyle = '#C5A059';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(22, 22, 476, 576);
+
+      ctx.strokeStyle = '#0F1B2D';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(32, 32, 456, 556);
+
+      // White QR box
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(105, 85, 310, 310);
+      ctx.strokeStyle = '#E6E1D6';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(105, 85, 310, 310);
+
+      // Draw QR code
+      ctx.drawImage(qrCanvas, 125, 105, 270, 270);
+
+      // Typography
+      ctx.fillStyle = '#0F1B2D';
+      ctx.font = 'bold 26px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('NHÓM 9', 260, 455);
+
+      ctx.fillStyle = '#C5A059';
+      ctx.font = 'bold 14px sans-serif';
+      ctx.fillText('ĐỔI MỚI • SÁNG TẠO', 260, 482);
+
+      ctx.fillStyle = '#5C6672';
+      ctx.font = '15px sans-serif';
+      ctx.fillText('Quét mã mở công cụ Quản Lý Thời Gian', 260, 532);
+
+      const link = document.createElement('a');
+      link.download = 'Ma-QR-So-Tay-Nhom-9.png';
+      link.href = exportCanvas.toDataURL('image/png');
+      link.click();
+    }
+  </script>
+</body>
+</html>
